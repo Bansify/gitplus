@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * UNIVERSAL ACCOUNT WIDGET STYLES (`Shadow DOM` Encapsulated — Light & Dark)
+ * UNIVERSAL ACCOUNT WIDGET STYLES (`Shadow DOM` Encapsulated - Light & Dark)
  * Uniform Account Rows + Responsive Sheet/Popover
  * =============================================================================
  */

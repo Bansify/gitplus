@@ -19,7 +19,7 @@ No files in those repositories were edited or pushed. GitPlus does not need thei
 
 1. `GET /api/auth/me` returns `authenticated`, `user`, `activeId`, `authuser`, `accounts`. **It may also return raw Accounts access/refresh tokens.** GitPlus must never transparently proxy its JSON body to the browser. Our adapter emits only allowlisted identity fields (ID, username, display name, derived email, public account slots).
 2. The API can rotate session credentials during a read. Dropping valid `Set-Cookie` headers can break subsequent login. GitPlus relays only recognized `gothwad_*` cookies with `Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/`, and the exact shared domain.
-3. The current `resolveSession` falls back to the first live slot if an explicit selector is missing. **GitPlus rejects a mismatched requested slot/index** rather than silently logging into a different account. After verification it pins stable slot `a`–`f`, not a shifting list index.
+3. The current `resolveSession` falls back to the first live slot if an explicit selector is missing. **GitPlus rejects a mismatched requested slot/index** rather than silently logging into a different account. After verification it pins stable slot `a`-`f`, not a shifting list index.
 4. Accounts' anonymous `/auth/me` path can clear all browser slot cookies. A read-only GitPlus check must not unexpectedly sign out Mail/Store/Drive; those anonymous deletion headers are not propagated. Only explicitly confirmed menu mutations may relay deletion cookies; read-only failures still cannot globally log users out.
 5. Server-to-server calls use the actual Accounts API Worker custom domain, default `https://api.gothwadtech.com/api/auth/me`, not a static frontend URL that could answer HTML. Redirects are not followed.
 
@@ -66,7 +66,7 @@ The local pause is not provider revocation. No automatic sign-out-all POST is ma
 
 ## Actual universal account menu
 
-GitPlus imports `https://accounts.gothwadtech.com/widget/account-menu.js`, the same shared widget used by the ecosystem—not a local lookalike. Source research also inspected Mail's `src/services/accountWidget.ts`, Store's `shared/AccountMenu.tsx` and Drive's `lib/accountMenuWidget.ts` at the pinned commits above. The loader shares in-flight imports, validates the exported API and times out after five seconds. Public stable slots map to widget IDs. It updates for theme/account changes and closes on owner changes/unmount.
+GitPlus imports `https://accounts.gothwadtech.com/widget/account-menu.js`, the same shared widget used by the ecosystem-not a local lookalike. Source research also inspected Mail's `src/services/accountWidget.ts`, Store's `shared/AccountMenu.tsx` and Drive's `lib/accountMenuWidget.ts` at the pinned commits above. The loader shares in-flight imports, validates the exported API and times out after five seconds. Public stable slots map to widget IDs. It updates for theme/account changes and closes on owner changes/unmount.
 
 All mutation callbacks are overridden: switching uses the existing tab-local verified selector; sign-out POSTs require exact app Origin, JSON, verified identity and an available target slot. The fixed upstream routes are `/api/auth/accounts/{a-f}/signout` and `/api/auth/signout`. No arbitrary proxy or raw identity auto-SSO is exposed. Add-account uses a safe first-party return URL. Load failure offers an honest management link/local sign-out, not another menu implementation.
 

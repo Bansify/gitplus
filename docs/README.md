@@ -1,6 +1,6 @@
 # GitPlus documentation
 
-**GitPlus — a Gothwad Tech product.** Start with the [root README](../README.md).
+**GitPlus - a Gothwad Tech product.** Start with the [root README](../README.md).
 
 | Document | Purpose |
 | --- | --- |

@@ -93,7 +93,7 @@ The earlier implementation discarded GitHub's specific error categories and plac
 | `github_http_error` / `github_invalid_response` | Upstream failed or did not provide a valid token response; not enough evidence to blame credentials. |
 | `response_not_json` / `github_internal_error` | Investigate Pages routing/runtime, rather than asking the user to repeatedly change secrets. |
 
-Only fixed allowlisted categories and numeric HTTP statuses are displayed. Provider descriptions, exception text and unknown error strings are not reflected. No diagnostic endpoint exposes secret values, token responses, cookie contents or callback codes, and no request/response logging was added. Share only the visible diagnostic—not a HAR, full callback URL or network response containing credentials. Existing origin/owner/state/PKCE validation remains unchanged.
+Only fixed allowlisted categories and numeric HTTP statuses are displayed. Provider descriptions, exception text and unknown error strings are not reflected. No diagnostic endpoint exposes secret values, token responses, cookie contents or callback codes, and no request/response logging was added. Share only the visible diagnostic-not a HAR, full callback URL or network response containing credentials. Existing origin/owner/state/PKCE validation remains unchanged.
 
 ### `complete:unknown_error; HTTP 502` and serving-version checks
 

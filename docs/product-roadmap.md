@@ -3,7 +3,7 @@
 ## Non-negotiable identity
 
 - **Product/application name: GitPlus.** Do not brand the app as GoGit, Gothwad GoGit, PlusGit or GitHub Studio.
-- **Product owner: Gothwad Tech.** Use “GitPlus — a Gothwad Tech product” where attribution is appropriate.
+- **Product owner: Gothwad Tech.** Use “GitPlus - a Gothwad Tech product” where attribution is appropriate.
 - **Product sign-in: Gothwad Accounts.** GitHub authorization is a separate connection, never an equivalent account login.
 - Canonical source: `shared/brand.ts`; HTML/package metadata are checked-in public surfaces that must stay consistent with it.
 - Proposed first-party web address: `https://gitplus.gothwadtech.com`. This is a configuration default, **not a claim that DNS/Pages has already been deployed**.
