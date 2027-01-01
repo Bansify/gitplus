@@ -50,7 +50,7 @@ test('existing Accounts session automatically opens Connect GitHub, isolates swi
   await page.goto(ORIGIN);
   await expect(page.locator('#pat-input')).toBeVisible();
   await expect(page.locator('#bansify-account-bar')).toContainText('alice@bansify.com');
-  await expect(page).toHaveTitle('GitPlus');
+  await expect(page).toHaveTitle('Bansify GitPlus');
   expect(checks).toBe(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.evaluate(() => sessionStorage.getItem('bansify_github_pat'))).toBeNull();
